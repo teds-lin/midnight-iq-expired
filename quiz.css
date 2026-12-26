@@ -1,0 +1,42 @@
+/* 小默的題目（書頁裡）和對話視窗。兩種讀法共用，視窗固定用深色，像智環裡看到的字 */
+.body > aside.quiz.quiz { margin: 2.4em 0 0; padding-top: 1em; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); break-inside: avoid; text-indent: 0; text-align: left; }
+.quiz p { margin: 0; text-indent: 0; }
+.quiz .who { font: .8em/1.6 var(--ui); opacity: .72; }
+.quiz button { display: none; font: 1em/1.6 var(--ui); min-height: 2.75rem; padding: 0; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+.js .quiz button { display: inline-block; }
+/* 手機橫放時一頁只有幾行，整塊不拆會比一頁還高，Safari 會多出空白頁 */
+#app.low .body > aside.quiz.quiz { margin-top: 0; padding-top: 0; border-top: 0; break-inside: auto; }
+@media print { .quiz button { display: none !important; } }
+
+dialog.quiz-box { margin: auto; width: min(34rem, calc(100vw - 1.5rem)); max-height: min(44rem, calc(100dvh - 2rem)); padding: 0 1.5rem 1.25rem; border: 1px solid #3a4658; border-radius: 8px; background: #18202c; color: #e8ecf2; font: 1.0625rem/1.75 var(--ui); overflow-y: auto; overscroll-behavior: contain; }
+dialog.quiz-box::backdrop { background: #070a0fb0; }
+.quiz-box p { margin: 0; text-indent: 0; }
+.quiz-box .head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: .6rem 0; background: #18202c; }
+.quiz-box .head span { display: flex; gap: 1.1rem; }
+.quiz-box h2 { font: 700 1.1875rem/1.5 var(--serif); margin: 0; outline: 0; }
+.quiz-box h3 { font: .9375rem/1.6 var(--ui); color: #a9b4c4; margin: 0; }
+.quiz-box button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: #c3ccd9; font: 1rem/1.5 var(--ui); cursor: pointer; }
+.quiz-box .reply button:not(.main), .quiz-box section button { text-decoration: underline; text-underline-offset: .3em; }
+.quiz-box button.main { padding: 0 1.1rem; border-radius: 6px; background: #f0c674; color: #17202b; font-weight: 600; }
+.quiz-box button:disabled { opacity: .5; }
+.quiz-box :focus-visible { outline: 2px solid #f0c674; outline-offset: 2px; }
+.quiz-box .from, .quiz-box .small, .quiz-box small { font-size: .875rem; color: #a9b4c4; }
+.quiz-box .talk { padding: .75rem 0 1rem; }
+.quiz-box .fine { color: #e8ecf2; font-size: 1rem; }
+.quiz-box .talk p { display: grid; grid-template-columns: 3em 1fr; padding: .4rem 0; }
+.quiz-box .talk b { font-weight: 400; font-size: .875rem; line-height: 2.1; color: #a9b4c4; }
+.quiz-box .talk span { overflow-wrap: anywhere; white-space: pre-wrap; }
+.quiz-box .talk small { grid-column: 2; }
+.quiz-box .talk .notice { margin: .5rem 0 .6rem; padding: .5rem .9rem; border-left: 3px solid #6f9fc4; background: #111924; color: #c9d6e6; font-size: .9375rem; }
+.quiz-box .talk .notice p { display: block; padding: 0; }
+.quiz-box .mo { color: #f3dcae; }
+.quiz-box .me { color: #e8ecf2; }
+.quiz-box form { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: end; }
+.quiz-box textarea { width: 100%; padding: .55rem .7rem; border: 1px solid #56647a; border-radius: 6px; background: #0f151e; color: inherit; font: 1rem/1.6 var(--ui); resize: none; }
+.quiz-box textarea::placeholder { color: #94a1b3; }
+.quiz-box .row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.25rem; padding-top: .7rem; }
+.quiz-box .small { padding-top: .5rem; }
+.quiz-box .small button { font-size: .875rem; margin-left: .6em; }
+.quiz-box section { padding: 1rem 0 .4rem; border-top: 1px solid #3a4658; margin-top: 1rem; }
+.quiz-box section p { padding: .2rem 0; overflow-wrap: anywhere; }
+.quiz-box section .me { padding-left: 1.2em; }
