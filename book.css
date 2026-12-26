@@ -2,11 +2,11 @@
 :root {
   --desk: #161d28; --desk-lit: #263143; --shell: #0e131b; --rim: #2a3444;
   --on: #dfe4ea; --on-soft: #93a0af; --lit: #e3a75f;
-  --page: #f4f0e4; --print: #1f242b; --print-soft: #6d6a60; --rule: #d3cdbb; --mark: #93500f; --note: #ebe6d6; --note-edge: #2b3f6e;
+  --page: #f4f0e4; --print: #1f242b; --print-soft: #6d6a60; --rule: #d3cdbb; --mark: #93500f; --note: #ebe6d6; --note-edge: #2b3f6e; --name: #2f4f86;
   --cloth: #22356a;
 }
 :root[data-paper="white"] { --page: #fcfcfa; --print-soft: #66696c; --rule: #d9dadb; --note: #eef1f4; }
-:root[data-paper="night"] { --page: #1b212a; --print: #c9cfd6; --print-soft: #8b96a3; --rule: #36404d; --mark: #e3a75f; --note: #242d39; --note-edge: #7d9bd0; }
+:root[data-paper="night"] { --page: #1b212a; --print: #c9cfd6; --print-soft: #8b96a3; --rule: #36404d; --mark: #e3a75f; --note: #242d39; --note-edge: #7d9bd0; --name: #9db9e4; }
 
 .sr:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .booting body { background: var(--desk); min-height: 100vh; }

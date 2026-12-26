@@ -1,10 +1,10 @@
-@font-face { font-family: "Book Serif"; src: url(serif.woff2?v=d3cde45a15) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Book Serif"; src: url(serif-bold.woff2?v=7a8acc2a1f) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Book Serif"; src: url(serif.woff2?v=d976123ed3) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Book Serif"; src: url(serif-bold.woff2?v=5787346cec) format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   color-scheme: light;
   --paper: #edf0f1; --ink: #1c262e; --soft: #5a6872; --line: #c6cfd4;
-  --lamp: #93500f; --screen: #dfe7eb; --edge: #41718c;
+  --lamp: #93500f; --screen: #dfe7eb; --edge: #41718c; --name: #2a5478;
   --size: 1.125rem;
   --ui: system-ui, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
   --serif: "Book Serif", "Songti TC", "Noto Serif TC", "PMingLiU", serif;
@@ -12,12 +12,12 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   color-scheme: dark;
   --paper: #10171d; --ink: #c8d0d5; --soft: #8695a0; --line: #2b3841;
-  --lamp: #e3a75f; --screen: #18232b; --edge: #6fa3bf;
+  --lamp: #e3a75f; --screen: #18232b; --edge: #6fa3bf; --name: #93bbd8;
 } }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #10171d; --ink: #c8d0d5; --soft: #8695a0; --line: #2b3841;
-  --lamp: #e3a75f; --screen: #18232b; --edge: #6fa3bf;
+  --lamp: #e3a75f; --screen: #18232b; --edge: #6fa3bf; --name: #93bbd8;
 }
 :root[data-size="0"] { --size: 1rem; }
 :root[data-size="2"] { --size: 1.3125rem; }
@@ -46,6 +46,7 @@ main#text > header { margin-bottom: 3.5rem; }
 .body hr { border: 0; width: 3em; border-top: 1px solid var(--edge); margin: 3em auto; }
 .body h2 { font-size: 1.15em; margin-top: 2.2em; }
 .body strong { font-weight: 700; }
+.body u { color: var(--name); text-decoration: none; } /* 人名 */
 .body ul { padding-left: 1.25em; }
 .written { padding-left: 1em; }
 .notice { font: .875em/1.7 var(--ui); background: var(--screen); border-left: 3px solid var(--edge); padding: .85em 1.1em; }

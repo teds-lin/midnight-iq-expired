@@ -301,9 +301,20 @@
     if (!window.Highlight || !CSS.highlights) return;
     CSS.highlights.delete('found');
     if (!word) return;
-    const hl = new Highlight(), walk = document.createTreeWalker(spread, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = walk.nextNode())) for (let i = n.data.indexOf(word); i >= 0; i = n.data.indexOf(word, i + word.length)) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + word.length); hl.add(r); }
+    const hl = new Highlight(), walk = document.createTreeWalker(spread, NodeFilter.SHOW_TEXT), parts = [];
+    let n, all = '', was;
+    while ((n = walk.nextNode())) { // 人名有自己的標籤，一個詞可能跨過好幾段文字，所以整段接起來找
+      const box = n.parentElement.closest('p, li, h1, h2, div');
+      if (box !== was) all += '\n';
+      was = box;
+      parts.push([all.length, n]);
+      all += n.data;
+    }
+    const at = (i) => { const [s, t] = parts.findLast(([from]) => from <= i); return [t, i - s]; };
+    for (let i = all.indexOf(word); i >= 0; i = all.indexOf(word, i + word.length)) {
+      const r = document.createRange(), [e, k] = at(i + word.length - 1);
+      r.setStart(...at(i)); r.setEnd(e, k + 1); hl.add(r);
+    }
     CSS.highlights.set('found', hl);
   }
   const MAX = 80;
