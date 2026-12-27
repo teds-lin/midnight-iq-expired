@@ -1,5 +1,5 @@
-@font-face { font-family: "Book Serif"; src: url(serif.woff2?v=d976123ed3) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Book Serif"; src: url(serif-bold.woff2?v=5787346cec) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Book Serif"; src: url(serif.woff2?v=819e811aea) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Book Serif"; src: url(serif-bold.woff2?v=a78971e84c) format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   color-scheme: light;
