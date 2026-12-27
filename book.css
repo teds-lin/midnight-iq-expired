@@ -90,7 +90,8 @@
 .flow .body > .mark-setting { display: none; }
 .flow .body a { color: var(--mark); }
 
-.flow.list > header { height: calc(var(--lh) * 2.6); }
+.flow.list > header { height: auto; padding: calc(var(--lh) * .2) 0 calc(var(--lh) * .3); }
+.fine { font: .8125rem/1.6 var(--ui); color: var(--print-soft); }
 .flow.list a { display: flex; align-items: baseline; gap: .4em; min-height: var(--lh); font-size: calc(var(--fs) * .92); text-indent: 0; text-align: left; break-inside: avoid; }
 .flow.list a .no { flex: 0 0 4.6em; font-size: .8125rem; }
 .flow.list a .nm { flex: 0 1 auto; text-wrap: balance; }
@@ -131,11 +132,25 @@
 .title h1 i { font-style: normal; }
 .title .by { margin-top: 1.1em; font-size: 1.125rem; }
 .title .intro { margin-top: auto; font-size: 1.0625rem; line-height: 1.95; }
+.title .fine { margin-top: 1.5em; }
 @container (min-aspect-ratio: 1/1) {
   .title > div { padding: 9cqh 8cqw; }
   .title h1 { font-size: min(15cqh, 9cqw); line-height: 1.25; }
   .title .by { margin-top: .4em; font-size: 1rem; }
   .title .intro { font-size: min(1.0625rem, 6cqh); line-height: 1.7; }
+}
+/* 矮的頁面（橫拿的手機）和很小的手機：縮小書名和簡介，讓最下面的小字露得出來 */
+@container (max-height: 23rem) {
+  .title > div { padding: 6cqh 8cqw 5cqh; }
+  .title h1 { font-size: min(11cqh, 9cqw); }
+  .title .by { margin-top: .2em; font-size: .9375rem; }
+  .title .intro { font-size: min(1rem, 5.4cqh); line-height: 1.6; }
+  .title .fine { margin-top: .6em; font-size: min(.8125rem, 4.4cqh); line-height: 1.5; }
+}
+@container (min-height: 23rem) and (max-height: 32rem) {
+  .title > div { padding: 9cqh 10cqw 6cqh; }
+  .title .intro { font-size: 1rem; line-height: 1.7; }
+  .title .fine { margin-top: 1em; }
 }
 .sheet.back { background: var(--cloth); }
 .back svg { position: absolute; inset: 0; margin: auto; width: 22%; fill: none; stroke: #dfe3ea; stroke-width: 1.3; stroke-linecap: round; opacity: .8; }

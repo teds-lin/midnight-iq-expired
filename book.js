@@ -44,7 +44,7 @@
   gauge.setAttribute('aria-hidden', 'true');
   const row = (c, pg = '') => `<a href="#${c.id}" tabindex="-1"><span class="no">${esc(c.label)}</span><span class="nm">${esc(c.title)}</span><i></i><span class="pg">${pg}</span></a>`;
   const flows = [
-    { id: 'toc', name: '目錄', cls: 'flow list', html: `<header><h1>目錄</h1></header>${items.map((c) => row(c)).join('')}` },
+    { id: 'toc', name: '目錄', cls: 'flow list', html: `<header><h1>目錄</h1><p class="fine">${esc(BOOK.guide)}</p></header>${[...items, { id: 'about', label: '', title: '關於本書' }].map((c) => row(c)).join('')}` },
     ...items.map((c) => ({ id: c.id, name: names[c.id], cls: 'flow', html: `<header><p class="no">${esc(c.label)}</p><h1>${esc(c.title)}</h1></header><div class="body">${c.html}</div>` })),
     { id: 'about', name: '關於本書', cls: 'flow', html: `<header><h1>關於本書</h1></header><div class="body">${BOOK.about}</div>` },
   ];
@@ -91,7 +91,7 @@
     }
     if (two && pages.length % 2 === 0) pages.push({ kind: 'blank', name: '' });
     pages.push({ kind: 'back', name: '封底' });
-    flow.toc.el.querySelectorAll('.pg').forEach((el, i) => { el.textContent = flow[items[i].id].first + 1; });
+    flow.toc.el.querySelectorAll('a').forEach((a) => { $('.pg', a).textContent = flow[a.hash.slice(1)].first + 1; });
     range.max = pages.length;
     contents();
   }
@@ -146,7 +146,7 @@
       el.innerHTML = `<div>${titleHTML}<img src="cover.webp?v=33127d23f3" width="860" height="1020" alt="" draggable="false"><p class="by">${BOOK.author} 著</p></div>`;
     } else if (p.kind === 'title') {
       el.classList.add('title');
-      el.innerHTML = `<div>${titleHTML}<p class="by">${BOOK.author} 著</p><div class="intro">${BOOK.intro.map((s) => `<p>${esc(s)}</p>`).join('')}</div></div>`;
+      el.innerHTML = `<div>${titleHTML}<p class="by">${BOOK.author} 著</p><div class="intro">${BOOK.intro.map((s) => `<p>${esc(s)}</p>`).join('')}</div><p class="fine">${BOOK.note.map(esc).join('<br>')}</p></div>`;
     } else if (p.kind === 'back') {
       el.classList.add('back');
       el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15.4 4.6a8.2 8.2 0 1 1-6.8 0"/></svg>';
