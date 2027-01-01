@@ -155,6 +155,14 @@
 .sheet.back { background: var(--cloth); }
 .back svg { position: absolute; inset: 0; margin: auto; width: 22%; fill: none; stroke: #dfe3ea; stroke-width: 1.3; stroke-linecap: round; opacity: .8; }
 
+/* 插圖頁：沒有頁眉頁碼，紙色從圖的白色透出來 */
+.sheet .plate { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
+.sheet .plate img { display: block; width: min(var(--w) * .88, var(--h) * .74); height: auto; mix-blend-mode: multiply; }
+.single .sheet .plate img { width: min(var(--w) * .92, var(--h) * .76); }
+:root[data-paper="night"] .sheet .plate img { mix-blend-mode: normal; filter: brightness(.84); }
+
+.pic #slip[data-kind="ask"] { visibility: hidden; } /* 看圖的時候先不問，翻過去再問 */
+
 /* 翻動的那一頁 */
 #leaf { position: absolute; top: 0; left: calc(var(--w) * (var(--sides) - 1)); width: var(--w); height: var(--h); transform-style: preserve-3d; transform-origin: left center; z-index: 3; }
 #leaf .sheet { left: 0; right: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 1.4rem #0004; }

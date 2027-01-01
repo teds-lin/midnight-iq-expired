@@ -30,7 +30,7 @@
 
   // 書籤：問過才記。mi-mark = yes / no；mi-place = 篇名與段落
   const text = $('#text[data-id]');
-  const blocks = text ? [...text.querySelectorAll('.body > *')] : [];
+  const blocks = text ? [...text.querySelectorAll('.body > :not(.plate)'), ...text.querySelectorAll('.body > .plate')] : []; // 插圖編在最後，和翻頁書一致
   function topBlock() {
     if (scrollY < 40) return 0;
     const i = blocks.findIndex((b) => b.getBoundingClientRect().bottom > 8);

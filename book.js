@@ -51,7 +51,14 @@
   gauge.innerHTML = flows.map((f) => `<div class="${f.cls}" data-flow="${f.id}">${f.html}</div>`).join('');
   gauge.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
   app.append(gauge);
-  flows.forEach((f, i) => { f.el = gauge.children[i]; f.blocks = [...f.el.querySelectorAll('.body > *')]; });
+  // 插圖不跟著內文排，自己占一頁，夾在對應段落那頁的後面。編號接在所有段落之後，讀者以前存的位置才不會跑掉
+  flows.forEach((f, i) => {
+    f.el = gauge.children[i];
+    const all = [...f.el.querySelectorAll('.body > *')];
+    f.blocks = all.filter((b) => !b.matches('.plate'));
+    f.plates = all.filter((b) => b.matches('.plate')).map((el) => ({ el, after: f.blocks.indexOf(el.previousElementSibling), alt: el.querySelector('img').alt }));
+    f.plates.forEach((g) => g.el.remove());
+  });
   const flow = Object.fromEntries(flows.map((f) => [f.id, f]));
 
   let two = true, step = 0, pages = [], now = 0, pin = null; // pin：現在讀到的字。跳頁時是目的地，翻頁時是這一頁的開頭
@@ -87,7 +94,13 @@
     for (const f of flows) {
       f.first = pages.length;
       f.count = Math.max(1, Math.round((f.el.scrollWidth + gap) / step));
-      for (let i = 0; i < f.count; i++) pages.push({ kind: 'text', f, i, name: f.name });
+      f.pages = []; // 內文第 i 頁是全書第幾頁
+      for (const g of f.plates) g.col = Math.min(f.count - 1, col(f, last(f.blocks[g.after].getClientRects())));
+      for (let i = 0; i < f.count; i++) {
+        f.pages.push(pages.length);
+        pages.push({ kind: 'text', f, i, name: f.name });
+        f.plates.forEach((g, k) => { if (g.col === i) { g.page = pages.length; pages.push({ kind: 'plate', f, i, k, name: f.name }); } });
+      }
     }
     if (two && pages.length % 2 === 0) pages.push({ kind: 'blank', name: '' });
     pages.push({ kind: 'back', name: '封底' });
@@ -111,13 +124,15 @@
   function pageOf({ id, at, off }) {
     const f = flow[id];
     if (!f) return 0;
+    if (f.plates[at - f.blocks.length]) return f.plates[at - f.blocks.length].page;
     const el = f.blocks[Math.min(at, f.blocks.length - 1)];
     if (!el || (at === 0 && !off)) return f.first;
     const r = (off && spot(el, off)) || el.getClientRects()[0];
-    return f.first + Math.min(f.count - 1, Math.max(0, r ? col(f, r) : 0));
+    return f.pages[Math.min(f.count - 1, Math.max(0, r ? col(f, r) : 0))];
   }
   function place(n = now) { // 這一頁的第一個字
     const p = pages[n];
+    if (p?.kind === 'plate') return { id: p.f.id, at: p.f.blocks.length + p.k, off: 0 };
     if (p?.kind !== 'text' || !names[p.f.id]) return null;
     const { f, i } = p;
     if (i === 0) return { id: f.id, at: 0, off: 0 };
@@ -158,9 +173,13 @@
       c.removeAttribute('data-flow');
       if (p.i) c.style.transform = `translateX(${-p.i * step}px)`;
       $('.win', el).append(c);
-      const k = clip();
-      if (k && pageOf(k) === n) el.insertAdjacentHTML('beforeend', '<div class="ribbon"></div>');
+    } else if (p.kind === 'plate') {
+      const c = p.f.plates[p.k].el.cloneNode(true);
+      $('img', c).loading = 'eager';
+      el.append(c);
     }
+    const k = p.f && clip();
+    if (k && pageOf(k) === n) el.insertAdjacentHTML('beforeend', '<div class="ribbon"></div>');
     return el;
   }
   const pair = (n) => (!two ? [n] : n === 0 ? [null, 0] : n % 2 ? [n, n + 1] : [n - 1, n]);
@@ -171,6 +190,7 @@
   function chrome() {
     const p = pages[now], end = pair(now).filter((n) => n !== null && pages[n]).at(-1);
     const at = here(), main = at ? pages[pageOf(at)] : pages[end].kind === 'text' ? pages[end] : p;
+    app.classList.toggle('pic', pair(now).some((n) => pages[n]?.kind === 'plate'));
     book.classList.toggle('shut-front', two && now === 0);
     book.classList.toggle('shut-back', two && p.kind === 'back');
     const done = now / Math.max(1, pages.length - 1);
@@ -193,6 +213,7 @@
   }
   function show() {
     fill(spread, sides(now));
+    for (const g of pages[now].f?.plates ?? []) if (!g.ready) { g.ready = new Image(); g.ready.src = $('img', g.el).src; } // 讀到這一章就先載好，翻到時不會空白
     chrome();
     entrance();
     paint();
@@ -202,11 +223,11 @@
     const hash = at ? `#${at.id}${at.at || at.off ? `.${at.at}${at.off ? `.${at.off}` : ''}` : ''}` : pages[now].f?.id === 'toc' || pages[now + 1]?.f?.id === 'toc' ? '#toc' : '';
     // 跳頁留一筆瀏覽紀錄，按「上一頁」回得來；翻頁只更新網址
     if (location.hash !== hash) history[jumped ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + hash);
-    $('#spoken').textContent = `第 ${now + 1} 頁，共 ${pages.length} 頁。${pages[now].name}`;
+    $('#spoken').textContent = `第 ${now + 1} 頁，共 ${pages.length} 頁。${pages[now].name}${pair(now).map((n) => (pages[n]?.kind === 'plate' ? `。插圖：${pages[n].f.plates[pages[n].k].alt}` : '')).join('')}`;
     save();
     const p = pages[now];
-    if (slip.dataset.kind === 'ask' && p.kind !== 'text') { slip.dataset.kind = ''; slip.hidden = true; entrance(); }
-    if (can && turned && get('mi-mark') === null && p.kind === 'text' && names[p.f.id] && p.i + 1 > p.f.count * 0.6) ask();
+    if (slip.dataset.kind === 'ask' && !p.f) { slip.dataset.kind = ''; slip.hidden = true; entrance(); }
+    if (can && turned && get('mi-mark') === null && p.kind === 'text' && names[p.f.id] && p.i + 1 > p.f.count * 0.6 && !app.classList.contains('pic')) ask();
   }
   let stride = 0; // 跳到別處之後，連續翻了幾頁
   const goTo = (to, jumped = true) => goto(pageOf(to), to, jumped);
@@ -353,7 +374,7 @@
     const at = here(), was = pages[now];
     change?.();
     layout();
-    now = start(at ? pageOf(at) : was?.f ? was.f.first + Math.min(was.i, was.f.count - 1) : was?.kind === 'back' ? pages.length - 1 : now);
+    now = start(at ? pageOf(at) : was?.f ? was.f.pages[Math.min(was.i, was.f.count - 1)] : was?.kind === 'back' ? pages.length - 1 : now);
     show();
   }
   function open(id) {
